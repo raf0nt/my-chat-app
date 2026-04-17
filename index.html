@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Friend Chat</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+  
+<body>
+
+  <div id="auth-container">
+    <h1>Welcome</h1>
+    <p>(Do not use your Google password!)</p>
+
+    <input type="text" id="username" placeholder="Choose a Username (No spaces)">
+    <br><br>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+
+    <button onclick="signUp()">Sign Up</button>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div id="chat-container" style="display:none;">
+    <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc; margin-bottom: 10px; padding: 10px; background: #f9f9f9;"></div>
+    <input type="text" id="message-input" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="logout()" style="background: #ff4444; color: white; border: none; padding: 5px; cursor: pointer;">Log Out</button>
+  </div>
+
+  <script src="./script.js"></script>
+
+  <script type="module">
+    // Import the tools we need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBH2z6IfpjN_7iyYJf-mtskbWh4kBU4Qio",
+      authDomain: "friendchat-53198.firebaseapp.com",
+      projectId: "friendchat-53198",
+      storageBucket: "friendchat-53198.firebasestorage.app",
+      messagingSenderId: "769963647371",
+      appId: "1:769963647371:web:4f01408af04ac2d7c8cf8e",
+      measurementId: "G-7RTNL3MQ4T"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Make these variables available to your script.js file
+    window.auth = auth;
+    window.db = db;
+    window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+    window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+    window.addDoc = addDoc;
+    window.collection = collection;
+    window.serverTimestamp = serverTimestamp;
+    window.query = query;
+    window.orderBy = orderBy;
+    window.onSnapshot = onSnapshot;
+    window.doc = doc;
+    window.setDoc = setDoc;
+    window.getDoc = getDoc;
+  </script>
+</body>
+</html>
